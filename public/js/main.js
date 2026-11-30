@@ -7,7 +7,7 @@ import {
 } from './estado.js';
 import { avisar } from './ui.js';
 import { SERVICIOS } from './datos/servicios.js';
-import { aplicarDecoracionPatria, inicializarAdmin } from './admin.js';
+import { aplicarDecoracionTemporada, inicializarAdmin } from './admin.js';
 
 import inicio from './vistas/inicio.js';
 import areas from './vistas/areas.js';
@@ -70,7 +70,7 @@ async function iniciarPagina() {
       if (ajuste) Object.assign(servicio, ajuste);
     }
   } catch { /* el sitio conserva sus textos iniciales si no hay API/Redis */ }
-  aplicarDecoracionPatria(obtenerConfiguracionSitio().modo);
+  aplicarDecoracionTemporada(obtenerConfiguracionSitio().modo);
   await recuperarSesion();
   vista.render(contenedor, { params, consulta, navegar });
   inicializarAdmin(obtenerConfiguracionSitio(), (configuracion) => {

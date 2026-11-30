@@ -12,7 +12,6 @@ const CLAVE_CONFIG = 'app:v1:sitio:configuracion';
 const PREFIJO_SESION = 'app:v1:sitio:sesion-admin:';
 const CONFIG_INICIAL = Object.freeze({
   modo: 'usuario',
-  nieveHabilitada: false,
   inicioTitulo: 'Te damos la bienvenida a la biblioteca',
   inicioTexto: 'Encuentra las áreas de la Biblioteca de la Alameda y aprende a usar sus servicios desde tu teléfono.',
   popup: { habilitado: false, titulo: '', texto: '', frecuencia: 'cada_visita' },
@@ -43,7 +42,8 @@ function crearAdminRouter({ cfg, redis, rateLimiter }) {
     if (!guardada) return { ...CONFIG_INICIAL };
     try {
       const configuracion = { ...CONFIG_INICIAL, ...JSON.parse(guardada) };
-      if (!['usuario', 'claro', 'oscuro', 'patrio'].includes(configuracion.modo)) configuracion.modo = 'usuario';
+      delete configuracion.nieveHabilitada;
+      if (!['usuario', 'claro', 'oscuro', 'navideno', 'patrio', 'muertos', 'libro', 'ninos', 'halloween'].includes(configuracion.modo)) configuracion.modo = 'usuario';
       return configuracion;
     } catch {
       throw new AppError(500, 'CONFIGURACION_INVALIDA', 'La configuración guardada del sitio no se pudo leer.');

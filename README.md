@@ -56,7 +56,7 @@ Las pruebas de endpoints sin base de datos no requieren Redis; las pruebas de in
 
 ### Panel de administración
 
-El panel secreto se abre desde cualquier página con `Ctrl+Alt+Shift+A` (`⌘+Option+Shift+A` en Mac). La contraseña se configura en `ADMIN_PASSWORD` dentro de `.env`; al preparar este entorno se generó una contraseña local y se guardó allí. Redis debe estar activo para iniciar sesión y guardar cambios. Desde el panel se puede cambiar el modo visual global, activar Fiestas patrias con papel picado y confeti, habilitar o deshabilitar la nieve, configurar el popup de bienvenida, editar la portada y modificar o restaurar las guías de servicios.
+El panel secreto se abre desde cualquier página con `Ctrl+Alt+Shift+A` (`⌘+Option+Shift+A` en Mac). La contraseña se configura en `ADMIN_PASSWORD` dentro de `.env`; al preparar este entorno se generó una contraseña local y se guardó allí. Redis debe estar activo para iniciar sesión y guardar cambios. Desde el panel se puede cambiar el modo visual global, activar Navidad con nieve y pendones, Fiestas patrias, Día de Muertos, Día del Libro, Día de las Niñas y los Niños o Halloween; también permite configurar el popup de bienvenida, editar la portada y modificar o restaurar las guías de servicios.
 
 ## Redis
 

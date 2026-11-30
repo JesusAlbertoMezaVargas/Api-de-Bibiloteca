@@ -13,7 +13,6 @@ export const PREFERENCIAS_INICIALES = Object.freeze({
 
 export const CONFIGURACION_SITIO_INICIAL = Object.freeze({
   modo: 'usuario',
-  nieveHabilitada: false,
   inicioTitulo: 'Te damos la bienvenida a la biblioteca',
   inicioTexto: 'Encuentra las áreas de la Biblioteca de la Alameda y aprende a usar sus servicios desde tu teléfono.',
   popup: { habilitado: false, titulo: '', texto: '', frecuencia: 'cada_visita' },
@@ -48,13 +47,13 @@ export function aplicarPreferencias(prefs = estado.preferencias) {
   raiz.dataset.tema = modo === 'oscuro' ? 'oscuro'
     : modo === 'claro' ? 'claro' : prefs.tema;
   raiz.dataset.modoSitio = modo;
-  raiz.dataset.nevada = estado.configuracionSitio.nieveHabilitada === true ? 'activa' : 'inactiva';
+  raiz.dataset.nevada = modo === 'navideno' ? 'activa' : 'inactiva';
 }
 
 export function establecerConfiguracionSitio(configuracion) {
   if (configuracion && typeof configuracion === 'object') {
     estado.configuracionSitio = { ...CONFIGURACION_SITIO_INICIAL, ...configuracion };
-    if (!['usuario', 'claro', 'oscuro', 'patrio'].includes(estado.configuracionSitio.modo)) {
+    if (!['usuario', 'claro', 'oscuro', 'navideno', 'patrio', 'muertos', 'libro', 'ninos', 'halloween'].includes(estado.configuracionSitio.modo)) {
       estado.configuracionSitio.modo = 'usuario';
     }
   }

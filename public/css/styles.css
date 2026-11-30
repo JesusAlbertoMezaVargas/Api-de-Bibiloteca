@@ -1518,6 +1518,153 @@ fieldset.campo > legend { margin-bottom: var(--e-2); padding: 0; }
 .sitio-popup form { position: absolute; top: var(--e-3); right: var(--e-3); }
 .sitio-popup__texto { margin-bottom: 0; white-space: pre-wrap; }
 
+:root[data-modo-sitio="muertos"] {
+  --c-fondo: #f8f0df; --c-superficie: #fffaf0; --c-superficie-2: #eee2cd;
+  --c-texto: #2c2030; --c-texto-2: #55465b; --c-primario: #653879;
+  --c-primario-hover: #4f2862; --c-sobre-primario: #fff;
+  --c-primario-suave: #eee3f2; --c-hero: #54286b; --c-hero-2: #743b70;
+  --c-sobre-hero: #fff; --c-acento: #805000; --c-acento-suave: #f5e8c9;
+  --c-borde: #817286; --c-linea: #e4d8c7; --c-foco: #8c5d00;
+}
+:root[data-modo-sitio="muertos"][data-tema="oscuro"] {
+  --c-fondo: #17131c; --c-superficie: #211a28; --c-superficie-2: #302538;
+  --c-texto: #f5eee3; --c-texto-2: #d1c4d3; --c-primario: #d4a6e5;
+  --c-primario-hover: #e5c3ef; --c-sobre-primario: #27162e;
+  --c-primario-suave: #382942; --c-hero: #3f2055; --c-hero-2: #67385f;
+  --c-sobre-hero: #fff; --c-acento: #f1c861; --c-acento-suave: #3a301d;
+  --c-borde: #95849a; --c-linea: #3d3044; --c-foco: #f1c861;
+}
+:root[data-modo-sitio="libro"] {
+  --c-fondo: #f5f0e4; --c-superficie: #fffdf7; --c-superficie-2: #e9e0ce;
+  --c-texto: #202b32; --c-texto-2: #47545c; --c-primario: #174d67;
+  --c-primario-hover: #103b50; --c-sobre-primario: #fff;
+  --c-primario-suave: #e0ebef; --c-hero: #174d67; --c-hero-2: #296d75;
+  --c-sobre-hero: #fff; --c-acento: #8b3b47; --c-acento-suave: #f2e2df;
+  --c-borde: #7b8585; --c-linea: #ded7c9; --c-foco: #8b3b47;
+}
+:root[data-modo-sitio="libro"][data-tema="oscuro"] {
+  --c-fondo: #11191d; --c-superficie: #1a2429; --c-superficie-2: #28343a;
+  --c-texto: #f0eee5; --c-texto-2: #c2c9c8; --c-primario: #8ac6dc;
+  --c-primario-hover: #b1dbe8; --c-sobre-primario: #10232c;
+  --c-primario-suave: #203743; --c-hero: #123e54; --c-hero-2: #20596a;
+  --c-sobre-hero: #fff; --c-acento: #e89aa0; --c-acento-suave: #38262a;
+  --c-borde: #829296; --c-linea: #344248; --c-foco: #e7c46d;
+}
+:root[data-modo-sitio="ninos"] {
+  --c-fondo: #f3f5eb; --c-superficie: #fffef9; --c-superficie-2: #e5eee8;
+  --c-texto: #20292b; --c-texto-2: #465457; --c-primario: #12647b;
+  --c-primario-hover: #0c4b5e; --c-sobre-primario: #fff;
+  --c-primario-suave: #dfeef0; --c-hero: #146874; --c-hero-2: #228779;
+  --c-sobre-hero: #fff; --c-acento: #a83b49; --c-acento-suave: #f5e5df;
+  --c-borde: #7c8986; --c-linea: #dce5dd; --c-foco: #9b3442;
+}
+:root[data-modo-sitio="ninos"][data-tema="oscuro"] {
+  --c-fondo: #11191b; --c-superficie: #1a2527; --c-superficie-2: #283638;
+  --c-texto: #f1f2e9; --c-texto-2: #c3d0cc; --c-primario: #83cddd;
+  --c-primario-hover: #ade2ea; --c-sobre-primario: #102226;
+  --c-primario-suave: #1e3940; --c-hero: #125362; --c-hero-2: #1c7167;
+  --c-sobre-hero: #fff; --c-acento: #f0a1a0; --c-acento-suave: #3b2729;
+  --c-borde: #829494; --c-linea: #344548; --c-foco: #f0cb73;
+}
+:root[data-modo-sitio="halloween"] {
+  --c-fondo: #f5efe5; --c-superficie: #fffaf2; --c-superficie-2: #ede1d3;
+  --c-texto: #2b202e; --c-texto-2: #544658; --c-primario: #63347a;
+  --c-primario-hover: #4c275f; --c-sobre-primario: #fff;
+  --c-primario-suave: #eee3f1; --c-hero: #512466; --c-hero-2: #773b70;
+  --c-sobre-hero: #fff; --c-acento: #a54200; --c-acento-suave: #f8e5d8;
+  --c-borde: #817287; --c-linea: #e3d8cd; --c-foco: #a54200;
+}
+:root[data-modo-sitio="halloween"][data-tema="oscuro"] {
+  --c-fondo: #17121b; --c-superficie: #211a27; --c-superficie-2: #30253a;
+  --c-texto: #f4eee5; --c-texto-2: #d0c3d5; --c-primario: #d5a4e8;
+  --c-primario-hover: #e6c1f0; --c-sobre-primario: #271631;
+  --c-primario-suave: #382943; --c-hero: #3e1f54; --c-hero-2: #67345f;
+  --c-sobre-hero: #fff; --c-acento: #ffad61; --c-acento-suave: #41291e;
+  --c-borde: #95849b; --c-linea: #3c3045; --c-foco: #f2c86d;
+}
+:root[data-modo-sitio="navideno"] {
+  --c-fondo: #f7f2e9; --c-superficie: #fffdf8; --c-superficie-2: #efe6d8;
+  --c-texto: #28221d; --c-texto-2: #51463d; --c-primario: #17613a;
+  --c-primario-hover: #10482b; --c-sobre-primario: #fff;
+  --c-primario-suave: #e5efe7; --c-hero: #155b3b; --c-hero-2: #0d452f;
+  --c-sobre-hero: #fff; --c-acento: #a82232; --c-acento-suave: #f5e5e4;
+  --c-borde: #827363; --c-linea: #e5d9c7; --c-foco: #8b5e00;
+  --copo: #c4d2d8;
+}
+:root[data-modo-sitio="navideno"][data-tema="oscuro"] {
+  --c-fondo: #101a15; --c-superficie: #18231d; --c-superficie-2: #25332b;
+  --c-texto: #f1eee5; --c-texto-2: #c9c0b3; --c-primario: #83d2a3;
+  --c-primario-hover: #a5e4b9; --c-sobre-primario: #122116;
+  --c-primario-suave: #1c3526; --c-hero: #123f2c; --c-hero-2: #1c6040;
+  --c-sobre-hero: #fff; --c-acento: #f09aa4; --c-acento-suave: #392328;
+  --c-borde: #958878; --c-linea: #344238; --c-foco: #f1cd78;
+  --copo: #ffffff;
+}
+:root:is([data-modo-sitio="navideno"], [data-modo-sitio="muertos"], [data-modo-sitio="libro"], [data-modo-sitio="ninos"], [data-modo-sitio="halloween"]) body { padding-top: 48px; }
+:root:is([data-modo-sitio="navideno"], [data-modo-sitio="muertos"], [data-modo-sitio="libro"], [data-modo-sitio="ninos"], [data-modo-sitio="halloween"]) .barra { top: 48px; }
+.pendones-temporada {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 65;
+  display: flex;
+  justify-content: space-around;
+  height: 48px;
+  overflow: hidden;
+  pointer-events: none;
+}
+.pendones-temporada::before {
+  content: "";
+  position: absolute;
+  top: 5px;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: #75634e;
+}
+.pendones-temporada span {
+  position: relative;
+  flex: 0 0 clamp(24px, 4vw, 42px);
+  height: 34px;
+  margin-top: 6px;
+  background: var(--pendon-color);
+  display: grid;
+  place-items: center;
+  color: #fff8e8;
+  font-size: clamp(12px, 2vw, 18px);
+  line-height: 1;
+  clip-path: polygon(0 0, 100% 0, 100% 72%, 50% 100%, 0 72%);
+  transform-origin: 50% 0;
+  animation: papel-mecer 3.2s ease-in-out var(--pendon-delay) infinite alternate;
+}
+.efecto-temporada { position: fixed; inset: 0; z-index: 70; overflow: hidden; pointer-events: none; }
+.efecto-temporada span { position: absolute; left: var(--efecto-x); top: -10vh; display: block; opacity: 0; font-size: clamp(20px, 3vw, 34px); line-height: 1; }
+.efecto-temporada--petalos span { animation: petalos-caen var(--efecto-duracion) ease-in var(--efecto-demora) both; }
+.efecto-temporada--paginas span { animation: paginas-vuelan var(--efecto-duracion) ease-in-out var(--efecto-demora) both; }
+.efecto-temporada--globos span { top: auto; bottom: -42px; width: 22px; height: 29px; border-radius: 50% 50% 46% 46%; background: var(--efecto-color); animation: globos-suben var(--efecto-duracion) ease-out var(--efecto-demora) both; }
+.efecto-temporada--globos span::before { content: ""; position: absolute; top: 27px; left: 10px; height: 26px; border-left: 1px solid rgb(75 75 75 / .55); }
+.efecto-temporada--globos span::after { content: ""; position: absolute; bottom: -3px; left: 8px; border: 3px solid transparent; border-top-color: var(--efecto-color); }
+.efecto-temporada--murcielagos span { top: var(--efecto-y); animation: murcielagos-vuelan var(--efecto-duracion) ease-in-out var(--efecto-demora) both; }
+@keyframes petalos-caen {
+  0% { opacity: 0; transform: translate3d(0, -5vh, 0) rotate(0); }
+  14% { opacity: .95; }
+  100% { opacity: 0; transform: translate3d(var(--efecto-deriva), 112vh, 0) rotate(480deg); }
+}
+@keyframes paginas-vuelan {
+  0% { opacity: 0; transform: translate3d(0, -6vh, 0) rotateY(0) rotateZ(-12deg) scale(.8); }
+  15% { opacity: .9; }
+  100% { opacity: 0; transform: translate3d(var(--efecto-deriva), 108vh, 0) rotateY(360deg) rotateZ(18deg) scale(1.1); }
+}
+@keyframes globos-suben {
+  0% { opacity: 0; transform: translate3d(0, 0, 0) rotate(-8deg); }
+  12% { opacity: .95; }
+  100% { opacity: 0; transform: translate3d(var(--efecto-deriva), -115vh, 0) rotate(12deg); }
+}
+@keyframes murcielagos-vuelan {
+  0% { opacity: 0; transform: translate3d(-12vw, 0, 0) scale(.75); }
+  15% { opacity: .95; }
+  100% { opacity: 0; transform: translate3d(112vw, 16vh, 0) scale(1.1); }
+}
+
 :root[data-modo-sitio="patrio"] {
   --c-fondo: #f6f3e9; --c-superficie: #fffdf7; --c-superficie-2: #e9eee7;
   --c-texto: #202923; --c-texto-2: #46534a; --c-primario: #006847;

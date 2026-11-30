@@ -3,7 +3,6 @@ import { SERVICIOS } from './datos/servicios.js';
 
 const AJUSTES_INICIALES = {
   modo: 'usuario',
-  nieveHabilitada: false,
   inicioTitulo: 'Te damos la bienvenida a la biblioteca',
   inicioTexto: 'Encuentra las áreas de la Biblioteca de la Alameda y aprende a usar sus servicios desde tu teléfono.',
   popup: { habilitado: false, titulo: '', texto: '', frecuencia: 'cada_visita' },
@@ -58,11 +57,36 @@ function mostrarLogin() {
 let aplicarConfiguracion = () => {};
 let modoFestivoActual = null;
 
-export function aplicarDecoracionPatria(modo) {
+export function aplicarDecoracionTemporada(modo) {
   if (modo === modoFestivoActual) return;
   document.querySelector('.papel-picado')?.remove();
   document.querySelector('.fiesta-confeti')?.remove();
+  document.querySelector('.pendones-temporada')?.remove();
+  document.querySelector('.efecto-temporada')?.remove();
   modoFestivoActual = modo;
+  const temporadas = {
+    navideno: { colores: ['#17613a', '#a82232', '#d2ad58', '#fff8e8'], iconos: ['❄', '★', '❄', '★'] },
+    muertos: { colores: ['#e87524', '#6b3f82', '#e7bd48', '#312139'], iconos: ['🌼', '🕯️', '🌼', '✦'] },
+    libro: { colores: ['#173c5a', '#a23e48', '#d6ad52', '#f7f0dd'], iconos: ['📖', '✦', '📚', '✦'] },
+    ninos: { colores: ['#168aad', '#ef476f', '#ffd166', '#7b2cbf', '#06a77d'], iconos: ['⭐', '🎈', '🌈', '☀'] },
+    halloween: { colores: ['#542b75', '#e96a1b', '#24192d', '#f0bd43'], iconos: ['🎃', '👻', '🦇', '🕸'] },
+  };
+  if (temporadas[modo]) {
+    const pendones = document.createElement('div');
+    pendones.className = 'pendones-temporada';
+    pendones.setAttribute('aria-hidden', 'true');
+    const temporada = temporadas[modo];
+    for (let indice = 0; indice < 22; indice += 1) {
+      const pieza = document.createElement('span');
+      pieza.textContent = temporada.iconos[indice % temporada.iconos.length];
+      pieza.style.setProperty('--pendon-color', temporada.colores[indice % temporada.colores.length]);
+      pieza.style.setProperty('--pendon-delay', `${(indice % 7) * -0.29}s`);
+      pendones.append(pieza);
+    }
+    document.body.append(pendones);
+    reproducirEfectoTemporada(modo);
+    return;
+  }
   if (modo !== 'patrio') return;
 
   const guirnalda = document.createElement('div');
@@ -94,6 +118,34 @@ export function aplicarDecoracionPatria(modo) {
   window.setTimeout(() => lluvia.remove(), 3800);
 }
 
+function reproducirEfectoTemporada(modo) {
+  const efectos = {
+    muertos: { clase: 'petalos', iconos: ['🌼', '🌻', '✿'], cantidad: 18 },
+    libro: { clase: 'paginas', iconos: ['📖', '📚', '📄'], cantidad: 14 },
+    ninos: { clase: 'globos', colores: ['#ef476f', '#ffd166', '#06a77d', '#168aad', '#9b5de5'], cantidad: 14 },
+    halloween: { clase: 'murcielagos', iconos: ['🦇'], cantidad: 12 },
+  };
+  const efecto = efectos[modo];
+  if (!efecto) return;
+
+  const capa = document.createElement('div');
+  capa.className = `efecto-temporada efecto-temporada--${efecto.clase}`;
+  capa.setAttribute('aria-hidden', 'true');
+  for (let indice = 0; indice < efecto.cantidad; indice += 1) {
+    const pieza = document.createElement('span');
+    pieza.style.setProperty('--efecto-x', `${(indice * 47) % 101}vw`);
+    pieza.style.setProperty('--efecto-y', `${(indice * 31) % 76}vh`);
+    pieza.style.setProperty('--efecto-deriva', `${((indice * 37) % 161) - 80}px`);
+    pieza.style.setProperty('--efecto-demora', `${(indice % 7) * 0.12}s`);
+    pieza.style.setProperty('--efecto-duracion', `${3.4 + (indice % 5) * 0.2}s`);
+    if (efecto.colores) pieza.style.setProperty('--efecto-color', efecto.colores[indice % efecto.colores.length]);
+    else pieza.textContent = efecto.iconos[indice % efecto.iconos.length];
+    capa.append(pieza);
+  }
+  document.body.append(capa);
+  window.setTimeout(() => capa.remove(), 5200);
+}
+
 function mostrarPanel(configuracion) {
   const ajustes = { ...AJUSTES_INICIALES, ...configuracion };
   ajustes.popup = { ...AJUSTES_INICIALES.popup, ...configuracion.popup };
@@ -118,12 +170,15 @@ function mostrarPanel(configuracion) {
               <option value="usuario">Preferencia de cada visitante</option>
               <option value="claro">Claro</option>
               <option value="oscuro">Oscuro</option>
+              <option value="navideno">Navideño</option>
               <option value="patrio">Fiestas patrias</option>
+              <option value="muertos">Día de Muertos</option>
+              <option value="libro">Día del Libro</option>
+              <option value="ninos">Día de las Niñas y los Niños</option>
+              <option value="halloween">Halloween</option>
             </select>
           </label>
-          <p class="admin-help">El modo de Fiestas patrias añade papel picado y una breve lluvia de confeti al abrir cada página. Respeta la preferencia de movimiento reducido.</p>
-          <label class="admin-check"><input name="nieveHabilitada" type="checkbox"> Habilitar nieve animada</label>
-          <p class="admin-help">Los copos están desactivados inicialmente y, al habilitarlos, se muestran en todas las páginas.</p>
+          <p class="admin-help" data-mode-help></p>
         </fieldset>
         <fieldset class="admin-section" id="panel-inicio" role="tabpanel" aria-labelledby="tab-inicio" data-tab-panel="inicio" hidden>
           <legend>Página de inicio</legend>
@@ -163,7 +218,22 @@ function mostrarPanel(configuracion) {
   const form = dialogo.querySelector('[data-settings]');
   const set = (name, value) => { form.elements[name].value = value ?? ''; };
   set('modo', ajustes.modo);
-  form.elements.nieveHabilitada.checked = ajustes.nieveHabilitada === true;
+  const descripcionesModo = {
+    usuario: 'Cada visitante conserva su preferencia visual.',
+    claro: 'Aplica la paleta clara a todas las páginas.',
+    oscuro: 'Aplica la paleta oscura a todas las páginas.',
+    navideno: 'Pendones navideños y nieve animada.',
+    patrio: 'Papel picado tricolor y una breve lluvia de confeti.',
+    muertos: 'Flores de cempasúchil que caen y pendones con velas.',
+    libro: 'Libros y páginas que caen mientras giran.',
+    ninos: 'Globos de colores que flotan hacia arriba.',
+    halloween: 'Murciélagos que cruzan la pantalla entre pendones temáticos.',
+  };
+  const actualizarDescripcionModo = () => {
+    form.querySelector('[data-mode-help]').textContent = `${descripcionesModo[form.elements.modo.value]} Las animaciones respetan la preferencia de movimiento reducido.`;
+  };
+  form.elements.modo.addEventListener('change', actualizarDescripcionModo);
+  actualizarDescripcionModo();
   set('inicioTitulo', ajustes.inicioTitulo);
   set('inicioTexto', ajustes.inicioTexto);
   form.elements.popupHabilitado.checked = ajustes.popup.habilitado;
@@ -237,7 +307,6 @@ function mostrarPanel(configuracion) {
     if (!servicio.queHacer.length) servicio.queHacer = [...(servicioActual.queHacer || [])];
     const payload = {
       modo: data.get('modo'),
-      nieveHabilitada: form.elements.nieveHabilitada.checked,
       inicioTitulo: String(data.get('inicioTitulo')).trim(),
       inicioTexto: String(data.get('inicioTexto')).trim(),
       popup: {
@@ -253,7 +322,7 @@ function mostrarPanel(configuracion) {
       const modoAnterior = ajustes.modo;
       Object.assign(ajustes, nueva);
       aplicarConfiguracion(nueva);
-      if (nueva.modo !== modoAnterior) aplicarDecoracionPatria(nueva.modo);
+      if (nueva.modo !== modoAnterior) aplicarDecoracionTemporada(nueva.modo);
       const modificado = SERVICIOS.find((item) => item.id === id);
       Object.assign(modificado, servicio);
       mensajeEn(form, '');
@@ -287,7 +356,7 @@ function mostrarPopup(popup, version) {
 
 export function inicializarAdmin(configuracionInicial, onConfig) {
   aplicarConfiguracion = onConfig;
-  aplicarDecoracionPatria(configuracionInicial.modo);
+  aplicarDecoracionTemporada(configuracionInicial.modo);
   const abrir = async () => {
     dialogo.showModal();
     dialogo.innerHTML = '<div class="admin-panel admin-loading" role="status"><p class="admin-eyebrow">Panel privado</p><h2 id="admin-titulo">Cargando configuración…</h2><p>Conectando con el sitio.</p></div>';
