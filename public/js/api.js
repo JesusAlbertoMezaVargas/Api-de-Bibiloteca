@@ -37,6 +37,12 @@ async function pedir(ruta, { metodo = 'GET', cuerpo } = {}) {
 // Contrato de endpoints (ver src/routes/api.js)
 export const api = {
   salud: () => pedir('/health'),
+  configuracionSitio: () => pedir('/site-config'),
+  adminLogin: (password) => pedir('/admin/login', { metodo: 'POST', cuerpo: { password } }),
+  adminLogout: () => pedir('/admin/logout', { metodo: 'POST' }),
+  adminConfiguracion: () => pedir('/admin/config'),
+  guardarAdminConfiguracion: (configuracion) => pedir('/admin/config', { metodo: 'PUT', cuerpo: configuracion }),
+  borrarAjustesServicio: (id) => pedir(`/admin/config/services/${encodeURIComponent(id)}`, { metodo: 'DELETE' }),
 
   validarQr: (codigo) => pedir('/qr/validar', { metodo: 'POST', cuerpo: { codigo } }),
   registro: (datos) => pedir('/auth/registro', { metodo: 'POST', cuerpo: datos }),

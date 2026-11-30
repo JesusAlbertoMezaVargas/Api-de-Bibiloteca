@@ -36,6 +36,8 @@ function loadConfig(env = process.env, overrides = {}) {
     rateGlobalWindowMs: toNumber(env.RATE_GLOBAL_WINDOW_MIN, 15) * MIN,
     rateAuthMax: toNumber(env.RATE_AUTH_MAX, 10),
     rateAuthWindowMs: toNumber(env.RATE_AUTH_WINDOW_MIN, 15) * MIN,
+    adminPassword: env.ADMIN_PASSWORD || '',
+    adminSessionTtlSeconds: toNumber(env.ADMIN_SESSION_TTL_SECONDS, 4 * 60 * 60),
     ...overrides,
   };
 
@@ -47,6 +49,12 @@ function loadConfig(env = process.env, overrides = {}) {
   }
   if (cfg.isProduction && !cfg.redisUrl) {
     throw new Error('REDIS_URL es obligatorio en producción: ahí se guardan las cuentas y las sesiones.');
+  }
+  if (cfg.adminPassword && (cfg.adminPassword.length < 16 || cfg.adminPassword.length > 200)) {
+    throw new Error('ADMIN_PASSWORD debe tener entre 16 y 200 caracteres.');
+  }
+  if (cfg.adminSessionTtlSeconds < 60 || cfg.adminSessionTtlSeconds > 604800) {
+    throw new Error('ADMIN_SESSION_TTL_SECONDS debe estar entre 60 y 604800 segundos.');
   }
   if (!cfg.jwtSecret) cfg.jwtSecret = 'solo-para-desarrollo-no-usar-en-produccion';
   return cfg;

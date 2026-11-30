@@ -1,8 +1,13 @@
 // Punto de entrada de cada página: aplica preferencias, recupera la sesión y pinta
 // la vista indicada en <main data-vista="...">. Cada pantalla es su propio .html.
 import { api } from './api.js';
-import { cargarPreferencias, establecerUsuario, guardarPreferencias } from './estado.js';
+import {
+  cargarPreferencias, establecerConfiguracionSitio, establecerUsuario,
+  guardarPreferencias, obtenerConfiguracionSitio,
+} from './estado.js';
 import { avisar } from './ui.js';
+import { SERVICIOS } from './datos/servicios.js';
+import { aplicarDecoracionPatria, inicializarAdmin } from './admin.js';
 
 import inicio from './vistas/inicio.js';
 import areas from './vistas/areas.js';
@@ -56,4 +61,31 @@ async function recuperarSesion() {
   } catch { /* sin ajustes de la cuenta: se quedan los de este dispositivo */ }
 }
 
-recuperarSesion().finally(() => vista.render(contenedor, { params, consulta, navegar }));
+async function iniciarPagina() {
+  try {
+    const { configuracion } = await api.configuracionSitio();
+    establecerConfiguracionSitio(configuracion);
+    for (const servicio of SERVICIOS) {
+      const ajuste = configuracion.servicioOverrides?.[servicio.id];
+      if (ajuste) Object.assign(servicio, ajuste);
+    }
+  } catch { /* el sitio conserva sus textos iniciales si no hay API/Redis */ }
+  aplicarDecoracionPatria(obtenerConfiguracionSitio().modo);
+  await recuperarSesion();
+  vista.render(contenedor, { params, consulta, navegar });
+  inicializarAdmin(obtenerConfiguracionSitio(), (configuracion) => {
+    establecerConfiguracionSitio(configuracion);
+    for (const servicio of SERVICIOS) {
+      const ajuste = configuracion.servicioOverrides?.[servicio.id];
+      if (ajuste) Object.assign(servicio, ajuste);
+    }
+    const titulo = contenedor.querySelector('#titulo-inicio');
+    if (titulo && !titulo.textContent.startsWith('Hola,')) {
+      titulo.textContent = configuracion.inicioTitulo;
+    }
+    const texto = contenedor.querySelector('.hero__texto');
+    if (texto) texto.textContent = configuracion.inicioTexto;
+  });
+}
+
+iniciarPagina();

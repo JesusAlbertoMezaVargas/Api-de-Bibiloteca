@@ -11,8 +11,19 @@ export const PREFERENCIAS_INICIALES = Object.freeze({
   velocidadVoz: 1, //         0.8 | 1 | 1.25
 });
 
+export const CONFIGURACION_SITIO_INICIAL = Object.freeze({
+  modo: 'usuario',
+  nieveHabilitada: false,
+  inicioTitulo: 'Te damos la bienvenida a la biblioteca',
+  inicioTexto: 'Encuentra las áreas de la Biblioteca de la Alameda y aprende a usar sus servicios desde tu teléfono.',
+  popup: { habilitado: false, titulo: '', texto: '', frecuencia: 'cada_visita' },
+  servicioOverrides: {},
+  actualizadoEn: '',
+});
+
 const estado = {
   preferencias: { ...PREFERENCIAS_INICIALES },
+  configuracionSitio: { ...CONFIGURACION_SITIO_INICIAL },
   usuario: null,
 };
 
@@ -33,7 +44,30 @@ export function obtenerPreferencias() {
 export function aplicarPreferencias(prefs = estado.preferencias) {
   const raiz = document.documentElement;
   raiz.dataset.letra = prefs.tamanoLetra;
-  raiz.dataset.tema = prefs.tema;
+  const modo = estado.configuracionSitio.modo;
+  raiz.dataset.tema = modo === 'oscuro' ? 'oscuro'
+    : modo === 'claro' ? 'claro' : prefs.tema;
+  raiz.dataset.modoSitio = modo;
+  raiz.dataset.nevada = estado.configuracionSitio.nieveHabilitada === true ? 'activa' : 'inactiva';
+}
+
+export function establecerConfiguracionSitio(configuracion) {
+  if (configuracion && typeof configuracion === 'object') {
+    estado.configuracionSitio = { ...CONFIGURACION_SITIO_INICIAL, ...configuracion };
+    if (!['usuario', 'claro', 'oscuro', 'patrio'].includes(estado.configuracionSitio.modo)) {
+      estado.configuracionSitio.modo = 'usuario';
+    }
+  }
+  aplicarPreferencias();
+  return obtenerConfiguracionSitio();
+}
+
+export function obtenerConfiguracionSitio() {
+  return {
+    ...estado.configuracionSitio,
+    popup: { ...estado.configuracionSitio.popup },
+    servicioOverrides: { ...estado.configuracionSitio.servicioOverrides },
+  };
 }
 
 export function guardarPreferencias(cambios) {

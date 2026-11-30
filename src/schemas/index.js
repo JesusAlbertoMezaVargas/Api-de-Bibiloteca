@@ -38,4 +38,36 @@ module.exports = {
     }).strict(),
   },
   usoGuia: { body: z.object({ areaId: slug }).strict() },
+  adminLogin: { body: z.object({ password: z.string().min(1).max(200) }).strict() },
+  configuracionSitio: {
+    body: z.object({
+      modo: z.enum(['usuario', 'claro', 'oscuro', 'patrio']),
+      nieveHabilitada: z.boolean(),
+      inicioTitulo: z.string().trim().min(1).max(120),
+      inicioTexto: z.string().trim().min(1).max(500),
+      popup: z.object({
+        habilitado: z.boolean(),
+        titulo: z.string().trim().max(120),
+        texto: z.string().trim().max(1200),
+        frecuencia: z.enum(['cada_visita', 'una_vez']),
+      }).strict(),
+      servicio: z.union([
+        z.object({
+          id: slug,
+          nombre: z.string().trim().min(1).max(100),
+          detalle: z.string().trim().max(300),
+          ubicacion: z.string().trim().max(300),
+          resumen: z.string().trim().max(1200),
+          queHacer: z.array(z.string().trim().min(1).max(300)).max(12),
+          pasos: z.array(z.string().trim().min(1).max(500)).max(20),
+          nota: z.string().trim().max(600),
+        }).strict(),
+        z.null(),
+      ]).optional(),
+    }).strict().superRefine((configuracion, ctx) => {
+      if (configuracion.popup.habilitado && !configuracion.popup.texto) {
+        ctx.addIssue({ code: z.ZodIssueCode.custom, path: ['popup', 'texto'], message: 'Escribe el mensaje del popup o desactívalo.' });
+      }
+    }),
+  },
 };

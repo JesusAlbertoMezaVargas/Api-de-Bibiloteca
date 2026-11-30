@@ -1,6 +1,6 @@
 import { html, pintar } from '../html.js';
 import { icono } from '../iconos.js';
-import { obtenerUsuario } from '../estado.js';
+import { obtenerConfiguracionSitio, obtenerUsuario } from '../estado.js';
 import { tarjetaEnlace } from '../ui.js';
 
 const ACCESOS = [
@@ -13,6 +13,7 @@ export default {
   titulo: '',
   render(contenedor) {
     const usuario = obtenerUsuario();
+    const configuracion = obtenerConfiguracionSitio();
     pintar(contenedor, html`
       <section class="hero" aria-labelledby="titulo-inicio">
         <p class="hero__antetitulo">Guía de servicios</p>
@@ -29,5 +30,7 @@ export default {
           ${ACCESOS.map((a) => html`<li>${tarjetaEnlace(a)}</li>`)}
         </ul>
       </section>`);
+    if (!usuario?.nombre) contenedor.querySelector('#titulo-inicio').textContent = configuracion.inicioTitulo;
+    contenedor.querySelector('.hero__texto').textContent = configuracion.inicioTexto;
   },
 };

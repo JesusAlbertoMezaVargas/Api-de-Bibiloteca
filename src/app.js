@@ -12,6 +12,7 @@ const { crearAlmacen } = require('./almacen');
 const { crearRequerirSesion } = require('./middleware/sesion');
 const healthRouter = require('./routes/health');
 const apiRouter = require('./routes/api');
+const { crearAdminRouter } = require('./routes/admin');
 
 /**
  * @param overrides     valores de configuración que reemplazan al .env (pruebas)
@@ -61,7 +62,7 @@ function createApp(overrides = {}, dependencias = {}) {
     res.sendFile(path.join(publicDir, 'index.html'));
   });
 
-  app.use(express.json({ limit: '10kb' }));
+  app.use(express.json({ limit: '20kb' }));
   app.use(cookieParser());
 
   //  02: ruta de salud GET /api/health
@@ -69,6 +70,7 @@ function createApp(overrides = {}, dependencias = {}) {
   app.use('/api', healthRouter({ redis }));
   // si cumple 02: límite de intentos global para toda la API (express-rate-limit)
   app.use('/api', limiters.global);
+  app.use('/api', crearAdminRouter({ cfg, redis, rateLimiter: limiters.auth }));
   app.use('/api', apiRouter({ limiters, almacen, requerirSesion, cfg }));
 
   //  02: manejo uniforme de errores (404 + formato único { error: { code, message, details, requestId } })
