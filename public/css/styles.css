@@ -1470,3 +1470,29 @@ fieldset.campo > legend { margin-bottom: var(--e-2); padding: 0; }
 :root[data-contraste="alto"] .plano__zona :is(rect, circle, path) { filter: none; }
 :root[data-contraste="alto"] .plano text { fill: var(--c-texto) !important; }
 @media (max-width: 620px) { .plano-contenedor { padding: 12px; } }
+
+/* Copos de nieve animados en toda la ventana. */
+:root { --copo: #a8bbc4; }
+:root[data-tema="oscuro"] { --copo: #ffffff; }
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 55;
+  pointer-events: none;
+  background-image:
+    radial-gradient(3px 3px at 24px 32px, var(--copo) 98%, transparent),
+    radial-gradient(2px 2px at 112px 94px, var(--copo) 98%, transparent),
+    radial-gradient(4px 4px at 186px 148px, var(--copo) 98%, transparent),
+    radial-gradient(2px 2px at 68px 204px, var(--copo) 98%, transparent),
+    radial-gradient(3px 3px at 218px 42px, var(--copo) 98%, transparent);
+  background-size: 260px 240px;
+  opacity: .8;
+  animation: nevada 12s linear infinite;
+}
+
+@keyframes nevada {
+  from { background-position: 0 -240px; }
+  to { background-position: 80px 0; }
+}
