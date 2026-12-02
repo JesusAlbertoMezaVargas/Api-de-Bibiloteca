@@ -1,4 +1,6 @@
 'use strict';
 
-// Vercel detects src/app.js as the Express entry point and expects the app itself.
+// Vercel busca una importación directa de Express en el punto de entrada.
+const express = require('express');
+// Exporta solo la aplicación para que el runtime la reconozca como función/servidor.
 module.exports = require('./createApp').createApp();
