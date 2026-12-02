@@ -1,7 +1,7 @@
 'use strict';
 const { test } = require('node:test');
 const assert = require('node:assert/strict');
-const { createApp } = require('../src/app');
+const { createApp } = require('../src/createApp');
 const { areas, servicios } = require('../src/data/datosPrueba');
 
 async function iniciar() {

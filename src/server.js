@@ -2,7 +2,7 @@
 const fs = require('node:fs');
 const https = require('node:https');
 const os = require('node:os');
-const { createApp } = require('./app');
+const { createApp } = require('./createApp');
 
 const app = createApp();
 const { host, port, nodeEnv, tlsKeyPath, tlsCertPath } = app.locals.config;
