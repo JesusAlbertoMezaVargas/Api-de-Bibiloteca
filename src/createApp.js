@@ -18,14 +18,12 @@ const { crearAdminRouter } = require('./routes/admin');
  * @param overrides     valores de configuración que reemplazan al .env (pruebas)
  * @param dependencias  { store }: almacén de archivos opcional (principalmente pruebas)
  */
-function createApp(overrides = {}, dependencias = {}) {
+function configureApp(app, overrides = {}, dependencias = {}) {
   const cfg = loadConfig(process.env, overrides);
   const store = dependencias.store || crearFileStore(cfg.dataFile);
   const limiters = createLimiters(cfg);
   const almacen = crearAlmacen(store, cfg);
   const requerirSesion = crearRequerirSesion(almacen, cfg);
-  const app = express();
-
   app.disable('x-powered-by');
   if (cfg.trustProxy) app.set('trust proxy', 1);
 
@@ -81,4 +79,8 @@ function createApp(overrides = {}, dependencias = {}) {
   return app;
 }
 
-module.exports = { createApp };
+function createApp(overrides = {}, dependencias = {}) {
+  return configureApp(express(), overrides, dependencias);
+}
+
+module.exports = { createApp, configureApp };
