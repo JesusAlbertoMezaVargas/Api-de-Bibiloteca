@@ -5,4 +5,7 @@ const express = require('express');
 const { configureApp } = require('./createApp');
 
 const app = express();
-module.exports = configureApp(app);
+const handler = configureApp(app);
+
+module.exports = handler;
+module.exports.default = handler;
