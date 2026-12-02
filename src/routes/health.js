@@ -1,25 +1,8 @@
 'use strict';
 const { Router } = require('express');
 const { version } = require('../../package.json');
-const { estadoRedis } = require('../redis');
-const asyncHandler = require('../middleware/asyncHandler');
-
-module.exports = function healthRouter({ redis }) {
+module.exports = function healthRouter() {
   const router = Router();
-
-  // Ruta de salud: comprobar que el servidor responde y para el monitoreo del host.
-  // "redis" informa si la caché está disponible; la API sigue "ok" aunque Redis esté caído.
-  //02: ruta de salud
-  router.get('/health', asyncHandler(async (req, res) => {
-    res.json({
-      estado: 'ok',
-      servicio: 'biblioteca-api',
-      version,
-      hora: new Date().toISOString(),
-      uptimeSegundos: Math.round(process.uptime()),
-      redis: await estadoRedis(redis),
-    });
-  }));
-
+  router.get('/health', (_req, res) => res.json({ estado: 'ok', servicio: 'biblioteca-api', version, hora: new Date().toISOString(), uptimeSegundos: Math.round(process.uptime()), almacenamiento: 'archivos' }));
   return router;
 };

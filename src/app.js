@@ -7,7 +7,7 @@ const { loadConfig } = require('./config');
 const requestId = require('./middleware/requestId');
 const { createLimiters } = require('./middleware/rateLimit');
 const { notFoundHandler, errorHandler } = require('./middleware/errorHandler');
-const { createRedis } = require('./redis');
+const { crearFileStore } = require('./fileStore');
 const { crearAlmacen } = require('./almacen');
 const { crearRequerirSesion } = require('./middleware/sesion');
 const healthRouter = require('./routes/health');
@@ -16,13 +16,13 @@ const { crearAdminRouter } = require('./routes/admin');
 
 /**
  * @param overrides     valores de configuración que reemplazan al .env (pruebas)
- * @param dependencias  { redis }: cliente de Redis ya creado (las pruebas usan uno simulado)
+ * @param dependencias  { store }: almacén de archivos opcional (principalmente pruebas)
  */
 function createApp(overrides = {}, dependencias = {}) {
   const cfg = loadConfig(process.env, overrides);
-  const redis = 'redis' in dependencias ? dependencias.redis : createRedis(cfg);
-  const limiters = createLimiters(cfg, redis);
-  const almacen = crearAlmacen(redis, cfg);
+  const store = dependencias.store || crearFileStore(cfg.dataFile);
+  const limiters = createLimiters(cfg);
+  const almacen = crearAlmacen(store, cfg);
   const requerirSesion = crearRequerirSesion(almacen, cfg);
   const app = express();
 
@@ -67,17 +67,17 @@ function createApp(overrides = {}, dependencias = {}) {
 
   //  02: ruta de salud GET /api/health
   // La ruta de salud va antes del límite global para que el monitoreo nunca se bloquee.
-  app.use('/api', healthRouter({ redis }));
+  app.use('/api', healthRouter());
   // si cumple 02: límite de intentos global para toda la API (express-rate-limit)
   app.use('/api', limiters.global);
-  app.use('/api', crearAdminRouter({ cfg, redis, rateLimiter: limiters.auth }));
+  app.use('/api', crearAdminRouter({ cfg, store, rateLimiter: limiters.auth }));
   app.use('/api', apiRouter({ limiters, almacen, requerirSesion, cfg }));
 
   //  02: manejo uniforme de errores (404 + formato único { error: { code, message, details, requestId } })
   app.use(notFoundHandler);
   app.use(errorHandler);
   app.locals.config = cfg;
-  app.locals.redis = redis;
+  app.locals.store = store;
   return app;
 }
 

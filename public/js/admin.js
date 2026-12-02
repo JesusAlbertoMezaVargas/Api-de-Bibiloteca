@@ -230,7 +230,7 @@ function mostrarPanel(configuracion) {
     halloween: 'Murciélagos que cruzan la pantalla entre pendones temáticos.',
   };
   const actualizarDescripcionModo = () => {
-    form.querySelector('[data-mode-help]').textContent = `${descripcionesModo[form.elements.modo.value]} Las animaciones respetan la preferencia de movimiento reducido.`;
+    form.querySelector('[data-mode-help]').textContent = descripcionesModo[form.elements.modo.value];
   };
   form.elements.modo.addEventListener('change', actualizarDescripcionModo);
   actualizarDescripcionModo();

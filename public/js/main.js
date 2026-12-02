@@ -69,7 +69,7 @@ async function iniciarPagina() {
       const ajuste = configuracion.servicioOverrides?.[servicio.id];
       if (ajuste) Object.assign(servicio, ajuste);
     }
-  } catch { /* el sitio conserva sus textos iniciales si no hay API/Redis */ }
+  } catch { /* el sitio conserva sus textos iniciales si la API no está disponible */ }
   aplicarDecoracionTemporada(obtenerConfiguracionSitio().modo);
   await recuperarSesion();
   vista.render(contenedor, { params, consulta, navegar });

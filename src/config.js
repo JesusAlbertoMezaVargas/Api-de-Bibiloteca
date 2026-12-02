@@ -23,12 +23,9 @@ function loadConfig(env = process.env, overrides = {}) {
     tlsKeyPath: env.TLS_KEY_PATH || '',
     tlsCertPath: env.TLS_CERT_PATH || '',
     trustProxy: env.TRUST_PROXY === 'true',
-    // Secreto HMAC con el que se indexan los correos en Redis (no se usa JWT: la sesión es un token opaco).
+    dataFile: env.DATA_FILE || require('node:path').join(__dirname, '..', 'data', 'app-data.json'),
+    // Secreto HMAC con el que se indexan los correos (no se usa JWT: la sesión es un token opaco).
     jwtSecret: env.JWT_SECRET || '',
-    // Redis guarda cuentas y sesiones. En desarrollo apunta al Redis local; en producción es obligatorio.
-    // Un valor vacío en las pruebas (overrides) deja la API sin almacén: las cuentas responden 503.
-    redisUrl: env.REDIS_URL || (nodeEnv === 'production' ? '' : 'redis://127.0.0.1:6379'),
-    cacheTtlSeconds: toNumber(env.CACHE_TTL_SECONDS, 600),
     // Vigencias: la sesión dura 30 min y se renueva con cada uso; el pase QR, 4 h.
     sessionTtlSeconds: toNumber(env.SESSION_TTL_SECONDS, 1800),
     qrPassMs: toNumber(env.QR_PASS_MIN, 240) * MIN,
@@ -46,9 +43,6 @@ function loadConfig(env = process.env, overrides = {}) {
   }
   if (cfg.isProduction && cfg.jwtSecret.length < 32) {
     throw new Error('JWT_SECRET es obligatorio en producción y debe tener al menos 32 caracteres.');
-  }
-  if (cfg.isProduction && !cfg.redisUrl) {
-    throw new Error('REDIS_URL es obligatorio en producción: ahí se guardan las cuentas y las sesiones.');
   }
   if (cfg.adminPassword && (cfg.adminPassword.length < 16 || cfg.adminPassword.length > 200)) {
     throw new Error('ADMIN_PASSWORD debe tener entre 16 y 200 caracteres.');

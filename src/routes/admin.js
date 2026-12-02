@@ -8,8 +8,6 @@ const { validate } = require('../middleware/validate');
 const s = require('../schemas');
 
 const COOKIE_ADMIN = 'app.admin';
-const CLAVE_CONFIG = 'app:v1:sitio:configuracion';
-const PREFIJO_SESION = 'app:v1:sitio:sesion-admin:';
 const CONFIG_INICIAL = Object.freeze({
   modo: 'usuario',
   inicioTitulo: 'Te damos la bienvenida a la biblioteca',
@@ -33,15 +31,14 @@ const opcionesBorrarCookie = (cfg) => {
   return opciones;
 };
 
-function crearAdminRouter({ cfg, redis, rateLimiter }) {
+function crearAdminRouter({ cfg, store, rateLimiter }) {
   const r = Router();
 
   async function leerConfiguracion() {
-    if (!redis) return { ...CONFIG_INICIAL };
-    const guardada = await redis.get(CLAVE_CONFIG);
+    const guardada = (await store.leer()).sitio;
     if (!guardada) return { ...CONFIG_INICIAL };
     try {
-      const configuracion = { ...CONFIG_INICIAL, ...JSON.parse(guardada) };
+      const configuracion = { ...CONFIG_INICIAL, ...guardada };
       delete configuracion.nieveHabilitada;
       if (!['usuario', 'claro', 'oscuro', 'navideno', 'patrio', 'muertos', 'libro', 'ninos', 'halloween'].includes(configuracion.modo)) configuracion.modo = 'usuario';
       return configuracion;
@@ -52,7 +49,8 @@ function crearAdminRouter({ cfg, redis, rateLimiter }) {
 
   const requerirAdmin = asyncHandler(async (req, res, next) => {
     const token = req.cookies?.[COOKIE_ADMIN];
-    if (!token || !redis || !(await redis.get(`${PREFIJO_SESION}${digest(token)}`))) {
+    const sesiones = (await store.leer()).adminSesiones;
+    if (!token || !sesiones[digest(token)] || sesiones[digest(token)] <= Date.now()) {
       res.clearCookie(COOKIE_ADMIN, opcionesBorrarCookie(cfg));
       throw new AppError(401, 'ADMIN_SESION_REQUERIDA', 'Inicia sesión en el panel de administración.');
     }
@@ -81,21 +79,20 @@ function crearAdminRouter({ cfg, redis, rateLimiter }) {
     if (!cfg.adminPassword) {
       throw new AppError(503, 'ADMIN_NO_CONFIGURADO', 'Configura ADMIN_PASSWORD en el archivo .env para habilitar el panel.');
     }
-    if (!redis) throw new AppError(503, 'ALMACEN_NO_DISPONIBLE', 'Redis debe estar disponible para iniciar sesión como administrador.');
     const recibida = createHash('sha256').update(req.valid.body.password).digest();
     const esperada = createHash('sha256').update(cfg.adminPassword).digest();
     if (!timingSafeEqual(recibida, esperada)) {
       throw new AppError(401, 'CREDENCIALES_INVALIDAS', 'La contraseña de administración no es correcta.');
     }
     const token = randomBytes(32).toString('base64url');
-    await redis.set(`${PREFIJO_SESION}${digest(token)}`, '1', 'EX', cfg.adminSessionTtlSeconds);
+    await store.actualizar((db) => { db.adminSesiones[digest(token)] = Date.now() + cfg.adminSessionTtlSeconds * 1000; });
     res.cookie(COOKIE_ADMIN, token, opcionesCookie(cfg));
     res.json({ ok: true });
   }));
 
   r.post('/admin/logout', validarOrigen, asyncHandler(async (req, res) => {
     const token = req.cookies?.[COOKIE_ADMIN];
-    if (token && redis) await redis.del(`${PREFIJO_SESION}${digest(token)}`);
+    if (token) await store.actualizar((db) => { delete db.adminSesiones[digest(token)]; });
     res.clearCookie(COOKIE_ADMIN, opcionesBorrarCookie(cfg));
     res.status(204).end();
   }));
@@ -105,7 +102,6 @@ function crearAdminRouter({ cfg, redis, rateLimiter }) {
   }));
 
   r.put('/admin/config', validarOrigen, requerirAdmin, validate(s.configuracionSitio), asyncHandler(async (req, res) => {
-    if (!redis) throw new AppError(503, 'ALMACEN_NO_DISPONIBLE', 'Redis no está disponible. No se pudieron guardar los cambios.');
     const anterior = await leerConfiguracion();
     const { servicio, ...cambios } = req.valid.body;
     const servicioOverrides = { ...anterior.servicioOverrides };
@@ -116,18 +112,17 @@ function crearAdminRouter({ cfg, redis, rateLimiter }) {
       servicioOverrides,
       actualizadoEn: new Date().toISOString(),
     };
-    await redis.set(CLAVE_CONFIG, JSON.stringify(configuracion));
+    await store.actualizar((db) => { db.sitio = configuracion; });
     res.json({ configuracion });
   }));
 
   r.delete('/admin/config/services/:id', validarOrigen, requerirAdmin, asyncHandler(async (req, res) => {
-    if (!redis) throw new AppError(503, 'ALMACEN_NO_DISPONIBLE', 'Redis no está disponible.');
     const id = req.params.id;
     if (!/^[a-z0-9-]{2,40}$/.test(id)) throw new AppError(400, 'ID_INVALIDO', 'El identificador del servicio no es válido.');
     const configuracion = await leerConfiguracion();
     delete configuracion.servicioOverrides[id];
     configuracion.actualizadoEn = new Date().toISOString();
-    await redis.set(CLAVE_CONFIG, JSON.stringify(configuracion));
+    await store.actualizar((db) => { db.sitio = configuracion; });
     res.json({ configuracion });
   }));
 

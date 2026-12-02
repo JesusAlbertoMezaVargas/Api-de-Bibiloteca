@@ -6,7 +6,6 @@ const { createApp } = require('./app');
 
 const app = createApp();
 const { host, port, nodeEnv, tlsKeyPath, tlsCertPath } = app.locals.config;
-const { redis } = app.locals;
 const protocolo = tlsKeyPath ? 'https' : 'http';
 
 const direccionesLocales = Object.entries(os.networkInterfaces())
@@ -37,7 +36,6 @@ server.listen(port, host, () => {
 function apagar(senal) {
   console.log(`${senal} recibido: cerrando el servidor...`);
   server.close(() => {
-    if (redis) redis.quit().catch(() => {});
     process.exit(0);
   });
   setTimeout(() => process.exit(1), 10000).unref();
