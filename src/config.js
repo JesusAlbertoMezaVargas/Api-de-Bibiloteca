@@ -23,7 +23,9 @@ function loadConfig(env = process.env, overrides = {}) {
     tlsKeyPath: env.TLS_KEY_PATH || '',
     tlsCertPath: env.TLS_CERT_PATH || '',
     trustProxy: env.TRUST_PROXY === 'true',
-    dataFile: env.DATA_FILE || require('node:path').join(__dirname, '..', 'data', 'app-data.json'),
+    dataFile: env.DATA_FILE || (env.VERCEL
+      ? require('node:path').join(require('node:os').tmpdir(), 'biblioteca-app-data.json')
+      : require('node:path').join(__dirname, '..', 'data', 'app-data.json')),
     // Secreto HMAC con el que se indexan los correos (no se usa JWT: la sesión es un token opaco).
     jwtSecret: env.JWT_SECRET || '',
     // Vigencias: la sesión dura 30 min y se renueva con cada uso; el pase QR, 4 h.

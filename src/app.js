@@ -81,4 +81,8 @@ function createApp(overrides = {}, dependencias = {}) {
   return app;
 }
 
-module.exports = { createApp };
+// Vercel reconoce src/app.js como punto de entrada Express y espera la app como exportación.
+// La propiedad createApp conserva la fábrica usada por el servidor local y las pruebas.
+const app = createApp();
+app.createApp = createApp;
+module.exports = app;
