@@ -8,6 +8,7 @@ const requestId = require('./middleware/requestId');
 const { createLimiters } = require('./middleware/rateLimit');
 const { notFoundHandler, errorHandler } = require('./middleware/errorHandler');
 const { crearFileStore } = require('./fileStore');
+const { crearPostgresStore } = require('./postgresStore');
 const { crearAlmacen } = require('./almacen');
 const { crearRequerirSesion } = require('./middleware/sesion');
 const healthRouter = require('./routes/health');
@@ -16,11 +17,13 @@ const { crearAdminRouter } = require('./routes/admin');
 
 /**
  * @param overrides     valores de configuración que reemplazan al .env (pruebas)
- * @param dependencias  { store }: almacén de archivos opcional (principalmente pruebas)
+ * @param dependencias  { store, pgPool }: almacenes opcionales (principalmente pruebas)
  */
 function configureApp(app, overrides = {}, dependencias = {}) {
   const cfg = loadConfig(process.env, overrides);
-  const store = dependencias.store || crearFileStore(cfg.dataFile);
+  const store = dependencias.store || (cfg.databaseUrl
+    ? crearPostgresStore(cfg.databaseUrl, { pool: dependencias.pgPool })
+    : crearFileStore(cfg.dataFile));
   const limiters = createLimiters(cfg);
   const almacen = crearAlmacen(store, cfg);
   const requerirSesion = crearRequerirSesion(almacen, cfg);
@@ -65,7 +68,7 @@ function configureApp(app, overrides = {}, dependencias = {}) {
 
   //  02: ruta de salud GET /api/health
   // La ruta de salud va antes del límite global para que el monitoreo nunca se bloquee.
-  app.use('/api', healthRouter());
+  app.use('/api', healthRouter({ almacenamiento: store.tipo || 'archivos' }));
   // si cumple 02: límite de intentos global para toda la API (express-rate-limit)
   app.use('/api', limiters.global);
   app.use('/api', crearAdminRouter({ cfg, store, rateLimiter: limiters.auth }));

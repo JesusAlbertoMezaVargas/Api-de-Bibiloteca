@@ -62,7 +62,7 @@ El panel secreto se abre desde cualquier página con `Ctrl+Alt+Shift+A` (`⌘+Op
 
 Las cuentas, sesiones, preferencias y configuración del panel se guardan en `data/app-data.json`. La ruta se puede cambiar con `DATA_FILE`. Las escrituras se serializan dentro del proceso y se guardan mediante archivo temporal y reemplazo atómico. Las sesiones expiran tras 30 minutos de inactividad. El archivo contiene datos personales y se excluye de Git; conserva respaldos protegidos del archivo para recuperar los datos. El limitador de solicitudes usa memoria del proceso y se reinicia al reiniciar el servidor.
 
-En Vercel, `src/app.js` exporta directamente la aplicación Express como CommonJS y los archivos estáticos de `public/` se sirven desde la plataforma. Como Vercel solo permite escritura temporal en `/tmp`, el archivo local de datos no es persistente allí; las cuentas y configuraciones pueden perderse al reiniciar o cambiar de instancia. Para conservarlas en un despliegue de Vercel se necesita conectar un almacén persistente externo.
+En Vercel, `src/app.js` exporta directamente la aplicación Express como CommonJS y los archivos estáticos de `public/` se sirven desde la plataforma. Si `DATABASE_URL` apunta a una base PostgreSQL, la aplicación guarda su estado en esa base; si no está configurada, usa un archivo local en `/tmp`, que es temporal y propio de cada instancia. Para usar Supabase, copia la URI de PostgreSQL desde **Connect** (se recomienda el pooler para funciones serverless), configura `DATABASE_URL` como variable secreta en Vercel y vuelve a desplegar. La tabla `public.biblioteca_app_state` se crea automáticamente al primer acceso. No uses las claves API de Supabase como `DATABASE_URL` ni las subas al repositorio.
 
 
 ## Estructura
