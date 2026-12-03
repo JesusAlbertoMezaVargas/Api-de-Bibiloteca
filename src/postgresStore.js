@@ -8,6 +8,7 @@ const TABLA = 'public.biblioteca_app_state';
 function crearPostgresStore(connectionString, dependencias = {}) {
   const pool = dependencias.pool || new Pool({
     connectionString,
+    ssl: { rejectUnauthorized: true },
     max: 1,
     idleTimeoutMillis: 10000,
     connectionTimeoutMillis: 10000,

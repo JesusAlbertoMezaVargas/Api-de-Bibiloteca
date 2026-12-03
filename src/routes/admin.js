@@ -67,12 +67,7 @@ function crearAdminRouter({ cfg, store, rateLimiter }) {
   };
 
   r.get('/site-config', asyncHandler(async (_req, res) => {
-    try {
-      res.json({ configuracion: await leerConfiguracion() });
-    } catch (error) {
-      if (error instanceof AppError) throw error;
-      res.json({ configuracion: { ...CONFIG_INICIAL } });
-    }
+    res.json({ configuracion: await leerConfiguracion() });
   }));
 
   r.post('/admin/login', rateLimiter, validarOrigen, validate(s.adminLogin), asyncHandler(async (req, res) => {
