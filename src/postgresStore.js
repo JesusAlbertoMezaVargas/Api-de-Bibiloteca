@@ -8,7 +8,8 @@ const TABLA = 'public.biblioteca_app_state';
 function crearPostgresStore(connectionString, dependencias = {}) {
   const pool = dependencias.pool || new Pool({
     connectionString,
-    ssl: { rejectUnauthorized: true },
+    // Supabase's sslmode=require encrypts traffic but does not validate its certificate chain.
+    ssl: { rejectUnauthorized: false },
     max: 1,
     idleTimeoutMillis: 10000,
     connectionTimeoutMillis: 10000,
