@@ -1,3 +1,5 @@
+// Copyright (C) 2026 Rosas Flores César Elías, Meza Vargas Jesús Alberto y Inda García Iliana Margarita.
+// SPDX-License-Identifier: AGPL-3.0-only
 // Punto de entrada de cada página: aplica preferencias, recupera la sesión y pinta
 // la vista indicada en <main data-vista="...">. Cada pantalla es su propio .html.
 import { api } from './api.js';

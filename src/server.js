@@ -1,4 +1,6 @@
 'use strict';
+// Copyright (C) 2026 Rosas Flores César Elías, Meza Vargas Jesús Alberto y Inda García Iliana Margarita.
+// SPDX-License-Identifier: AGPL-3.0-only
 const fs = require('node:fs');
 const https = require('node:https');
 const os = require('node:os');

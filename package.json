@@ -15,7 +15,7 @@
     "build:three": "esbuild scripts/three-entrada.js --bundle --format=esm --minify --legal-comments=none --outfile=public/vendor/three.bundle.js",
     "build:jsqr": "esbuild scripts/jsqr-entrada.js --bundle --format=esm --minify --legal-comments=none --outfile=public/vendor/jsqr.bundle.js"
   },
-  "license": "UNLICENSED",
+  "license": "AGPL-3.0-only",
   "private": true,
   "dependencies": {
     "cookie-parser": "^1.4.7",

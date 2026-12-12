@@ -2,6 +2,14 @@
 
 API REST y sitio web de la Guía de servicios de la Biblioteca de la Alameda (Taller Full Stack, Instituto Tecnológico de Tepic).
 
+## Licencia
+
+Copyright (C) 2026 Rosas Flores César Elías, Meza Vargas Jesús Alberto y Inda García Iliana Margarita.
+
+Todos los derechos reservados. Los autores conservan la titularidad de los derechos de propiedad intelectual sobre este proyecto. Se concede a la institución receptora una licencia gratuita, no exclusiva e intransferible para utilizarlo conforme a los términos de GNU Affero General Public License v3, sin que dicha entrega implique cesión de derechos de autor o transferencia de propiedad intelectual.
+
+La licencia completa está disponible en [LICENSE](LICENSE).
+
 ## Cómo ejecutarlo
 
 Requisitos: Node.js 20 o superior y Redis disponible en `127.0.0.1:6379`.
