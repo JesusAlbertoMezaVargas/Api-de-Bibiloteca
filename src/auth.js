@@ -43,7 +43,7 @@ async function verificarPassword(password, stored) {
 /** Token de sesión aleatorio y opaco (va solo en la cookie HttpOnly). */
 const crearTokenSesion = () => crypto.randomBytes(32).toString('base64url');
 
-/** En Redis la sesión se guarda por el SHA-256 del token, nunca por el token en claro. */
+/** La sesión se guarda por el SHA-256 del token, nunca por el token en claro. */
 const digestToken = (token) => crypto.createHash('sha256').update(token).digest('hex');
 
 /** Índice de búsqueda del correo: HMAC-SHA256, para no exponer el correo en el nombre de la clave. */

@@ -41,8 +41,7 @@ module.exports = {
   adminLogin: { body: z.object({ password: z.string().min(1).max(200) }).strict() },
   configuracionSitio: {
     body: z.object({
-      modo: z.enum(['usuario', 'claro', 'oscuro', 'patrio']),
-      nieveHabilitada: z.boolean(),
+      modo: z.enum(['usuario', 'claro', 'oscuro', 'navideno', 'patrio', 'muertos', 'libro', 'ninos', 'halloween']),
       inicioTitulo: z.string().trim().min(1).max(120),
       inicioTexto: z.string().trim().min(1).max(500),
       popup: z.object({

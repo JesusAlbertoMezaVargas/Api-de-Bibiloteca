@@ -9,7 +9,7 @@ import {
 } from './estado.js';
 import { avisar } from './ui.js';
 import { SERVICIOS } from './datos/servicios.js';
-import { aplicarDecoracionPatria, inicializarAdmin } from './admin.js';
+import { aplicarDecoracionTemporada, inicializarAdmin } from './admin.js';
 
 import inicio from './vistas/inicio.js';
 import areas from './vistas/areas.js';
@@ -71,8 +71,8 @@ async function iniciarPagina() {
       const ajuste = configuracion.servicioOverrides?.[servicio.id];
       if (ajuste) Object.assign(servicio, ajuste);
     }
-  } catch { /* el sitio conserva sus textos iniciales si no hay API/Redis */ }
-  aplicarDecoracionPatria(obtenerConfiguracionSitio().modo);
+  } catch { /* el sitio conserva sus textos iniciales si la API no está disponible */ }
+  aplicarDecoracionTemporada(obtenerConfiguracionSitio().modo);
   await recuperarSesion();
   vista.render(contenedor, { params, consulta, navegar });
   inicializarAdmin(obtenerConfiguracionSitio(), (configuracion) => {
